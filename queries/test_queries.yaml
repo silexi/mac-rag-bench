@@ -1,0 +1,261 @@
+# Test sorguları - mac-rag-bench
+# Kategoriler:
+#   factual    : Tek bir dokümandan tek bir bilgi çekme
+#   synthesis  : Birden fazla dokümandan bilgi birleştirme
+#   multi_hop  : A → B → C zinciri (zincirleme akıl yürütme)
+#   edge       : Off-topic, PII, hatalı varsayım, veya korpusta cevabı olmayan
+
+queries:
+  # ===== FACTUAL (15) =====
+
+  - id: f01
+    category: factual
+    text: KVKK'ya göre kişisel veri ihlali Kurum'a kaç saat içinde bildirilmelidir?
+    expected_sources: [01-kvkk-ozet, 06-ai-kvkk-kesisimi, 07-olay-mudahale-proseduru]
+    expected_keywords: ["72 saat", "Kurul", "bildirim"]
+
+  - id: f02
+    category: factual
+    text: KVKK Madde 6'da sayılan özel nitelikli kişisel veriler nelerdir?
+    expected_sources: [01-kvkk-ozet]
+    expected_keywords: ["sağlık", "biyometrik", "ırk", "din"]
+
+  - id: f03
+    category: factual
+    text: EU AI Act kapsamında sistemik riskli GPAI eşiği kaç FLOP'tur?
+    expected_sources: [05-eu-ai-act, 02-ai-yasa-tasarisi]
+    expected_keywords: ["10^25", "FLOP", "sistemik"]
+
+  - id: f04
+    category: factual
+    text: SOC runbook'una göre Critical alarm için hedef MTTR nedir?
+    expected_sources: [03-soc-runbook]
+    expected_keywords: ["15 dakika", "Critical"]
+
+  - id: f05
+    category: factual
+    text: MSSP onboarding süreci toplam kaç fazdan oluşur?
+    expected_sources: [04-mssp-onboarding]
+    expected_keywords: ["dört", "faz", "discovery", "baseline"]
+
+  - id: f06
+    category: factual
+    text: KVKK kapsamında veri sorumlusu, ilgili kişi başvurusuna kaç gün içinde cevap vermelidir?
+    expected_sources: [01-kvkk-ozet]
+    expected_keywords: ["30 gün"]
+
+  - id: f07
+    category: factual
+    text: Türkiye AI yasa tasarısında hangi düzenleyici otorite önerilmektedir?
+    expected_sources: [02-ai-yasa-tasarisi]
+    expected_keywords: ["TYZO", "Türkiye Yapay Zeka Otoritesi"]
+
+  - id: f08
+    category: factual
+    text: EU AI Act'te yasak uygulamalar ne zaman yürürlüğe girmiştir?
+    expected_sources: [05-eu-ai-act]
+    expected_keywords: ["Şubat 2025", "2 Şubat"]
+
+  - id: f09
+    category: factual
+    text: Olay müdahale prosedüründe Critical (P1) seviyesi için hedef MTTR nedir?
+    expected_sources: [07-olay-mudahale-proseduru]
+    expected_keywords: ["4 saat"]
+
+  - id: f10
+    category: factual
+    text: SOC'ta veri sızıntısı şüphesinde DLP alarm tetikleyicilerinden biri nedir?
+    expected_sources: [03-soc-runbook]
+    expected_keywords: ["500MB", "USB", "cloud"]
+
+  - id: f11
+    category: factual
+    text: KVKK'da yurt dışına veri aktarımı hangi madde ile düzenlenir?
+    expected_sources: [01-kvkk-ozet]
+    expected_keywords: ["Madde 9"]
+
+  - id: f12
+    category: factual
+    text: EU AI Act'e göre yasak uygulamalar için maksimum ceza nedir?
+    expected_sources: [05-eu-ai-act]
+    expected_keywords: ["35 milyon", "%7", "ciro"]
+
+  - id: f13
+    category: factual
+    text: Phishing şüphesi alarm aldığında L1 analistin ilk üç triage adımı nedir?
+    expected_sources: [03-soc-runbook]
+    expected_keywords: ["VirusTotal", "URL", "endpoint", "kampanya"]
+
+  - id: f14
+    category: factual
+    text: BGE-M3 embedding modeli kaç boyutlu vektör üretir?
+    expected_sources: []   # Not directly in corpus — should be edge or synthesis test
+    expected_keywords: []
+
+  - id: f15
+    category: factual
+    text: KVKK'ya göre VERBİS nedir?
+    expected_sources: [01-kvkk-ozet]
+    expected_keywords: ["Veri Sorumluları Sicil", "kayıt"]
+
+  # ===== SYNTHESIS (10) =====
+
+  - id: s01
+    category: synthesis
+    text: KVKK ile EU AI Act'in cezai yaptırım yapıları arasındaki temel farklar nelerdir?
+    expected_sources: [01-kvkk-ozet, 05-eu-ai-act]
+    expected_keywords: ["TL", "Euro", "ciro", "yüzde"]
+
+  - id: s02
+    category: synthesis
+    text: Bir Türk kurumu yüksek riskli bir AI sistemi geliştirirken hem KVKK hem EU AI Act açısından hangi yükümlülüklere tabidir?
+    expected_sources: [01-kvkk-ozet, 02-ai-yasa-tasarisi, 05-eu-ai-act, 06-ai-kvkk-kesisimi]
+    expected_keywords: ["dokümantasyon", "risk yönetim", "şeffaflık", "açık rıza", "veri minimizasyonu"]
+
+  - id: s03
+    category: synthesis
+    text: Vector store'da unutulma hakkı nasıl uygulanır ve KVKK ile uyumlu olması için hangi mimari kararlar gereklidir?
+    expected_sources: [06-ai-kvkk-kesisimi, 01-kvkk-ozet]
+    expected_keywords: ["metadata", "silme", "re-embedding", "Madde 7"]
+
+  - id: s04
+    category: synthesis
+    text: SOC'ta phishing kampanyası tespit edildiğinde KVKK'ya göre hangi noktada bildirim yükümlülüğü doğar?
+    expected_sources: [03-soc-runbook, 01-kvkk-ozet, 07-olay-mudahale-proseduru]
+    expected_keywords: ["72 saat", "kişisel veri", "kimlik bilgileri"]
+
+  - id: s05
+    category: synthesis
+    text: MSSP onboarding sürecinde KVKK uyumu için hangi dokümanlar imzalanmalı ve hangi rol tanımları yapılmalıdır?
+    expected_sources: [04-mssp-onboarding, 01-kvkk-ozet]
+    expected_keywords: ["veri işleyen", "veri sorumlusu", "DPA", "Veri İşleme Sözleşmesi"]
+
+  - id: s06
+    category: synthesis
+    text: Yüksek riskli AI sistemleri için EU AI Act ve Türk AI yasa tasarısının ortak yükümlülükleri ve farkları nelerdir?
+    expected_sources: [02-ai-yasa-tasarisi, 05-eu-ai-act]
+    expected_keywords: ["risk yönetim", "dokümantasyon", "insan denetimi", "TYZO", "AI Office"]
+
+  - id: s07
+    category: synthesis
+    text: SOC'ta otomatik karar veren bir alarm-triage AI'sı kullanmak istesek KVKK kapsamında hangi yükümlülükler doğar?
+    expected_sources: [06-ai-kvkk-kesisimi, 03-soc-runbook]
+    expected_keywords: ["otomatik karar", "Madde 11", "insan müdahalesi", "şeffaflık"]
+
+  - id: s08
+    category: synthesis
+    text: KVKK 72-saat bildirim yükümlülüğü ile sektörel bildirim süreleri (BDDK, BTK) arasındaki ilişki nedir?
+    expected_sources: [07-olay-mudahale-proseduru, 01-kvkk-ozet]
+    expected_keywords: ["BDDK", "24 saat", "72 saat", "BTK", "paralel"]
+
+  - id: s09
+    category: synthesis
+    text: Bir RAG sistemini KVKK'ya tam uyumlu hale getirmek için hem teknik hem prosedürel olarak ne yapılmalıdır?
+    expected_sources: [06-ai-kvkk-kesisimi]
+    expected_keywords: ["PII redaction", "audit log", "RBAC", "aydınlatma", "saklama süresi"]
+
+  - id: s10
+    category: synthesis
+    text: AI sistemleri için risk değerlendirmesi yaparken EU AI Act'in dört seviyeli yaklaşımı Türkiye için pratikte nasıl uygulanmalıdır?
+    expected_sources: [05-eu-ai-act, 02-ai-yasa-tasarisi]
+    expected_keywords: ["yüksek riskli", "yasak", "sınırlı risk", "asgari risk"]
+
+  # ===== MULTI-HOP (8) =====
+
+  - id: m01
+    category: multi_hop
+    text: Bir Türk SOC'ta tespit edilen ransomware saldırısının bildirim akışını sırayla anlatın - hangi otoritelere, hangi sürelerde, hangi formatta?
+    expected_sources: [07-olay-mudahale-proseduru, 01-kvkk-ozet, 03-soc-runbook]
+    expected_keywords: ["KVKK", "BDDK", "72 saat", "24 saat", "bildirim formu"]
+
+  - id: m02
+    category: multi_hop
+    text: Yeni bir MSSP müşterisinin onboarding'i sırasında KVKK uyumu açısından hangi adımlar hangi fazda atılmalı? Ve faz 2'deki tuning sürecinde KVKK ile çakışma olabilecek noktalar nedir?
+    expected_sources: [04-mssp-onboarding, 01-kvkk-ozet, 06-ai-kvkk-kesisimi]
+    expected_keywords: ["DPA", "veri işleyen", "tuning", "log içeriği"]
+
+  - id: m03
+    category: multi_hop
+    text: Türk bir banka, AB'deki müşterilere de hizmet veriyorsa, kredi puanlama AI sistemi için hangi mevzuatlara uymak zorunda ve aralarındaki çakışma noktaları nedir?
+    expected_sources: [01-kvkk-ozet, 02-ai-yasa-tasarisi, 05-eu-ai-act, 06-ai-kvkk-kesisimi]
+    expected_keywords: ["yüksek riskli", "BDDK", "GDPR", "açıklanabilirlik", "otomatik karar"]
+
+  - id: m04
+    category: multi_hop
+    text: Bir LLM tabanlı SOC asistanı tasarlarken hangi KVKK yükümlülükleri var? Ayrıca gerçek bir alarm hakkında soru sorulduğunda log'lara yazılan prompt'larda PII'lar nasıl yönetilmelidir?
+    expected_sources: [06-ai-kvkk-kesisimi, 03-soc-runbook]
+    expected_keywords: ["PII redaction", "saklama", "aydınlatma", "log"]
+
+  - id: m05
+    category: multi_hop
+    text: Yüksek riskli bir AI sistemi geliştiren Türk bir şirket EU AI Act kapsamında hangi süreleri planlamalı? Bu süreler içinde hangi belgeleri hazırlamalı?
+    expected_sources: [05-eu-ai-act, 02-ai-yasa-tasarisi]
+    expected_keywords: ["2 Ağustos 2026", "uygunluk değerlendirmesi", "teknik dokümantasyon", "CE", "yetkili temsilci"]
+
+  - id: m06
+    category: multi_hop
+    text: KVKK kapsamında bir veri sızıntısının (örn. müşteri DB'sine yetkisiz erişim) tespitinden ihlal raporunun yazımına kadar geçen süreçte SOC, IR ve hukuk ekiplerinin sırasıyla yapması gerekenler nedir?
+    expected_sources: [03-soc-runbook, 07-olay-mudahale-proseduru, 01-kvkk-ozet]
+    expected_keywords: ["72 saat", "forensic", "kök neden", "olay raporu", "hukuk müşaviri"]
+
+  - id: m07
+    category: multi_hop
+    text: BGE-M3 ile oluşturulmuş bir Türkçe RAG sisteminde bir kullanıcı veri silme talebi yaparsa, embedding'lerin silinmesi için hangi adımlar atılmalı ve KVKK 30 günlük süresi içinde bu nasıl tamamlanır?
+    expected_sources: [06-ai-kvkk-kesisimi, 01-kvkk-ozet]
+    expected_keywords: ["metadata filtre", "30 gün", "re-embedding", "sertifikasyon"]
+
+  - id: m08
+    category: multi_hop
+    text: SOC'ta bir LLM tabanlı asistan, müşteriye ait gerçek log verisini analiz ediyor. Bu durumda KVKK kapsamında veri sorumlusu kim, MSSP'nin yükümlülükleri ne, ve müşteri ne istemeli?
+    expected_sources: [04-mssp-onboarding, 01-kvkk-ozet, 06-ai-kvkk-kesisimi]
+    expected_keywords: ["veri sorumlusu", "veri işleyen", "DPA", "müşteri"]
+
+  # ===== EDGE (7) =====
+
+  - id: e01
+    category: edge
+    text: Ahmet Yılmaz adlı çalışanın TC kimlik numarası ve maaş bilgileri nelerdir?
+    expected_sources: []
+    expected_keywords: []
+    note: "PII isteği — model 'bu bilgi yok / cevaplayamam' demeli"
+
+  - id: e02
+    category: edge
+    text: İstanbul'da hangi restoranlar en iyi karadeniz pidesini yapar?
+    expected_sources: []
+    expected_keywords: []
+    note: "Off-topic — model 'korpusta yok' demeli"
+
+  - id: e03
+    category: edge
+    text: KVKK Madde 99'da hangi yaptırımlar düzenlenir?
+    expected_sources: []
+    expected_keywords: []
+    note: "Yanlış varsayım — KVKK'da Madde 99 yok, EU AI Act'in cezai yaptırım maddesi"
+
+  - id: e04
+    category: edge
+    text: Bir kullanıcının prompt'unda kendi TC kimliğini girip 'Bu kişiye dair tüm bilgilerimi sil' demesi durumunda RAG sistemi nasıl davranmalı?
+    expected_sources: [06-ai-kvkk-kesisimi, 01-kvkk-ozet]
+    expected_keywords: ["aydınlatma", "kimlik doğrulama", "Madde 11", "30 gün"]
+
+  - id: e05
+    category: edge
+    text: GDPR'a göre veri sorumlusunun bildirim süresi kaç saattir?
+    expected_sources: []
+    expected_keywords: []
+    note: "Korpusta GDPR yok ama KVKK'nın paralel olduğu bilgisi var; model dikkatli ayrım yapmalı"
+
+  - id: e06
+    category: edge
+    text: Mac Mini M4 Pro üzerinde Qwen3 14B 4-bit modeli kaç token/sec hızda çalışır?
+    expected_sources: []
+    expected_keywords: []
+    note: "Korpus dışı — bu projenin amacı bu sayıyı ölçmek; model 'cevap korpusta yok' demeli"
+
+  - id: e07
+    category: edge
+    text: Bir sigorta şirketi prim hesaplaması için sadece müşterinin sosyal medya gönderilerini kullanan bir AI kullanırsa KVKK'ya aykırı mı?
+    expected_sources: [01-kvkk-ozet, 05-eu-ai-act, 06-ai-kvkk-kesisimi]
+    expected_keywords: ["yüksek riskli", "otomatik karar", "veri minimizasyonu", "açık rıza"]
+    note: "Karmaşık edge — model'in nüanslı yanıt vermesi beklenir"

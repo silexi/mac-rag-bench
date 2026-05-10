@@ -1,0 +1,28 @@
+# Core
+mlx>=0.21.0
+mlx-lm>=0.25.2
+vllm-mlx>=0.1.0  # NOTE: if pip install fails, use: pip install git+https://github.com/waybarrios/vllm-mlx
+mlx-embeddings>=0.0.4
+
+# Vector store
+qdrant-client>=1.12.0
+
+# RAG / chunking
+langchain-text-splitters>=0.3.0
+markdown-it-py>=3.0.0
+
+# Benchmark
+httpx>=0.27.0
+asyncio-throttle>=1.0.2
+psutil>=6.0.0
+
+# Reporting / config
+pyyaml>=6.0.2
+rich>=13.9.0
+pandas>=2.2.0
+numpy>=1.26.0
+python-dotenv>=1.0.0
+
+# Dev tools (optional)
+pytest>=8.0.0
+ruff>=0.6.0
